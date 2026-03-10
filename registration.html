@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration - TEDxCCNUST 2026</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .registration-container {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(231, 76, 60, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .registration-container h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: var(--light-text);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--light-text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            border-radius: 5px;
+            color: var(--light-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 768px) {
+            .registration-container {
+                margin: 80px auto;
+                padding: 30px 20px;
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .registration-container h1 {
+                font-size: 1.6rem;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 15px;
+            }
+
+            .form-group label {
+                margin-bottom: 6px;
+                font-size: 0.9rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 10px;
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .registration-container {
+                margin: 70px 10px;
+                padding: 20px;
+            }
+
+            .registration-container h1 {
+                font-size: 1.3rem;
+                margin-bottom: 20px;
+            }
+
+            .form-group {
+                margin-bottom: 12px;
+            }
+
+            .form-group label {
+                margin-bottom: 5px;
+                font-size: 0.85rem;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                padding: 10px 8px;
+                font-size: 16px;
+            }
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-red);
+            background: rgba(231, 76, 60, 0.1);
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary-red);
+            color: var(--light-text);
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .form-button:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--primary-red);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            color: var(--light-text);
+        }
+
+        .back-button i {
+            margin-right: 5px;
+        }
+
+        .success-message {
+            display: none;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgb(34, 197, 94);
+            color: rgb(134, 239, 172);
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .registration-container {
+                margin: 80px 20px;
+                padding: 30px 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .registration-container h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-tedx">TEDx</span>CCNUST
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li class="dropdown">
+                    <a href="index.html#Organized-Committee" class="nav-link">Organizing Committee</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="index.html#Organized-Committee" class="dropdown-link">Starring Committee</a></li>
+                        <li><a href="index.html#Organized-Committee" class="dropdown-link">Marketing Team</a></li>
+                        <li><a href="index.html#Organized-Committee" class="dropdown-link">Speaker Curation Team</a></li>
+                        <li><a href="index.html#Organized-Committee" class="dropdown-link">Volunteer Team</a></li>
+                        <li><a href="index.html#Organized-Committee" class="dropdown-link">Sponsorship Team</a></li>
+                    </ul>
+                </li>
+                <li><a href="index.html#speakers" class="nav-link">Speakers</a></li>
+                <li><a href="index.html#highlights" class="nav-link">Highlights</a></li>
+                <li><a href="index.html#partners" class="nav-link">Partners</a></li>
+                <li><a href="index.html#venue" class="nav-link">Venue</a></li>
+                <li><a href="registration.html" class="nav-link">Registration</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Registration Form Container -->
+    <div class="registration-container">
+        <a href="index.html" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+        
+        <h1>Event Registration</h1>
+        
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> Thank you for registering! We'll be in touch soon.
+        </div>
+
+        <form id="registrationForm" onsubmit="handleSubmit(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <input type="text" id="firstName" name="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <input type="text" id="lastName" name="lastName" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="university">University/Organization *</label>
+                    <input type="text" id="university" name="university" required>
+                </div>
+                <div class="form-group">
+                    <label for="department">Department/Field *</label>
+                    <input type="text" id="department" name="department" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="attendanceType">Attendance Type *</label>
+                <select id="attendanceType" name="attendanceType" required>
+                    <option value="">Select attendance type</option>
+                    <option value="in-person">In-Person</option>
+                    <option value="online">Online</option>
+                    <option value="hybrid">Hybrid</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="interests">Areas of Interest</label>
+                <textarea id="interests" name="interests" placeholder="Tell us what you're interested in..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Additional Message</label>
+                <textarea id="message" name="message" placeholder="Any additional information you'd like to share..."></textarea>
+            </div>
+
+            <button type="submit" class="form-button">Register Now</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                university: document.getElementById('university').value,
+                department: document.getElementById('department').value,
+                attendanceType: document.getElementById('attendanceType').value,
+                interests: document.getElementById('interests').value,
+                message: document.getElementById('message').value,
+                timestamp: new Date().toLocaleString()
+            };
+
+
+            const registrations = JSON.parse(localStorage.getItem('tedxRegistrations')) || [];
+            registrations.push(formData);
+            localStorage.setItem('tedxRegistrations', JSON.stringify(registrations));
+
+            const form = document.getElementById('registrationForm');
+            const successMsg = document.getElementById('successMessage');
+            
+            form.style.display = 'none';
+            successMsg.style.display = 'block';
+
+            console.log('Registration submitted:', formData);
+
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
